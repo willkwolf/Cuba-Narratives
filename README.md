@@ -1,6 +1,8 @@
-# CUBA NARRATIVAS — Repositorio de Investigación Crítica
+# Cuba Narrativas
 
-Investigación interactiva y base de datos verificable sobre la crisis institucional, el monopolio corporativo militar y el colapso material en Cuba.
+Evidencia, voces en contraste y datos para comprender la crisis de Cuba sin una lectura impuesta.
+
+Publicación documental, pedagógica y periodística sobre la situación geopolítica de Cuba.
 
 Sitio web en producción: [https://willkwolf.github.io/Cuba-Narratives/](https://willkwolf.github.io/Cuba-Narratives/)
 

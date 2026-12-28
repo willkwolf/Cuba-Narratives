@@ -1,5 +1,6 @@
-# Informe de Investigación Actualizado: Cuba Narrativas
-## Base de Datos, Fuentes y Trazabilidad de Evidencia (Verificado Septiembre 2026)
+# Cuba Narrativas — Matriz de Fuentes y Trazabilidad de Evidencia
+
+Base de datos, fuentes y trazabilidad de evidencia (Verificado Diciembre 2026)
 
 Este documento reúne de forma estructurada los datos cuantitativos, el espectro de fuentes de información y la bitácora de actualización utilizados en la investigación de **Cuba Narrativas** para facilitar su contraste y verificación (*double-checking*) por parte de *fact-checkers* y auditores académicos externos.
 

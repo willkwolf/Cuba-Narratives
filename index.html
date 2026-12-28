@@ -6,7 +6,7 @@
 <title>CUBA: CAPTURA CORPORATIVA Y MONOPOLIO MILITAR — Análisis Geopolítico de la crisis</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 /* ─── TOKENS & ESTILOS BASE ──────────────────────────── */
 :root {
@@ -27,7 +27,8 @@
   --font-display: 'Playfair Display', serif;
   --font-body: 'Outfit', sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
-  --font-number: 'Outfit', sans-serif;
+  --font-literary: 'Source Serif 4', serif;
+  --font-number: var(--font-mono);
 }
 
 * { 
@@ -51,78 +52,61 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Restricción de longitud de línea para lectura cómoda en pantallas Full HD */
-p, .timeline-desc, .geo-actor-desc {
-  max-width: 720px;
+/* Longitud de línea cómoda para lectura prolongada (45-75 caracteres) */
+p, .timeline-desc, .geo-actor-desc, .bitacora-desc, .dato-desc, .fuente-desc, .conclusion-p, .historia-text, .matrix-text, .modal-lens-text, .tesis-detail, .tesis-statement {
+  max-width: 72ch;
 }
 
-/* ─── BARRA DE PROGRESO ─────────────────────────────── */
-#progress-bar {
-  position: fixed;
-  top: 0; left: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--color-critico), var(--accent));
-  width: 0%;
-  z-index: 9999;
-  transition: width 0.1s;
-}
-
-/* ─── GAMIFICACIÓN PASIVA & CARGA COGNITIVA ────────── */
-.active-recall-card {
-  background: rgba(145, 105, 18, 0.03);
-  border: 1px solid rgba(145, 105, 18, 0.12);
-  border-left: 4px solid var(--accent);
-  border-radius: 6px;
-  padding: 24px;
-  margin: 35px 0;
-  max-width: 720px;
-}
-.recall-badge {
+/* ─── TRES VOCES EDITORIALES ────────────────────────────────────────── */
+/* Voz A · Reportes duros y datos críticos → monoespaciado (máquina de escribir) */
+.dato-value,
+.registro-evidencia,
+.cronologia-item,
+.extracto-documental {
   font-family: var(--font-mono);
-  font-size: clamp(12px, 0.85vw, 13px);
+}
+
+/* Voz B · Narración neutral → sans-serif (ya aplicada en body) */
+/* Voz C · Voz literaria y opinión del autor → serif literario */
+.voz-autor {
+  font-family: var(--font-literary);
+  font-style: italic;
+  color: var(--text-primary);
+  line-height: 1.7;
+}
+.voz-autor p,
+.voz-autor blockquote {
+  max-width: 72ch;
+}
+.voz-autor::before {
+  content: "“";
+  font-family: var(--font-literary);
+  font-size: 1.2em;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+.voz-autor::after {
+  content: "”";
+  font-family: var(--font-literary);
+  font-size: 1.2em;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+.voz-autor .autor-etiqueta {
+  font-family: var(--font-mono);
+  font-size: clamp(12px, 0.8vw, 13px);
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 8px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.recall-question {
-  font-family: var(--font-body);
-  font-size: clamp(16px, 1.1vw, 18px);
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-bottom: 12px;
-  line-height: 1.4;
-}
-.recall-answer {
-  font-family: var(--font-body);
-  font-size: clamp(14.5px, 0.95vw, 16px);
-  color: var(--text-muted);
-  line-height: 1.5;
-  font-style: italic;
+  display: block;
+  margin-bottom: 6px;
+  font-style: normal;
 }
 
-.logro-badge-container {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(67, 90, 67, 0.08);
-  border: 1px solid rgba(67, 90, 67, 0.2);
-  padding: 8px 16px;
-  border-radius: 4px;
-  margin: 24px 0 35px;
-}
-.logro-text {
-  font-family: var(--font-mono);
-  font-size: clamp(12px, 0.85vw, 13px);
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--color-oficial);
-}
+/* ─── GAMIFICACIÓN PASIVA & CARGA COGNITIVA ────────── */
+/* Se han eliminado los badges decorativos, logros animados y tarjetas de
+   autoevaluación intrusivas (LECCIONES.md) para reducir la carga cognitiva
+   y priorizar la lectura continua. */
 
 /* ─── NAVEGACIÓN RECEPTIVA ──────────────────────────── */
 nav {
@@ -278,31 +262,7 @@ nav.scrolled {
   margin-bottom: 40px;
 }
 
-.tesis-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: rgba(181, 84, 60, 0.08);
-  border: 1px solid rgba(181, 84, 60, 0.25);
-  padding: 10px 18px;
-  font-family: var(--font-mono);
-  font-size: clamp(14px, 0.9vw, 15px);
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--color-critico);
-}
 
-.tesis-badge .dot {
-  width: 6px; height: 6px;
-  background: var(--color-critico);
-  border-radius: 50%;
-  animation: blink 1.5s infinite;
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
 
 .hero-scroll-hint {
   position: absolute;
@@ -1691,8 +1651,6 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) {
 </head>
 <body>
 
-<div id="progress-bar"></div>
-
 <!-- NAVEGACIÓN -->
 <nav>
   <div class="nav-logo" data-i18n="nav_logo">Cuba · Análisis</div>
@@ -1706,6 +1664,8 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) {
       <li><a href="#historia" data-i18n="nav_historia">Historia Larga</a></li>
       <li><a href="#timeline" data-i18n="nav_colapso">Colapso</a></li>
       <li><a href="#bitacora" data-i18n="nav_bitacora">Bitácora</a></li>
+      <li><a href="#voces-cuba" data-i18n="nav_voces">Voces en Contraste</a></li>
+      <li><a href="#glosario" data-i18n="nav_glosario">Glosario</a></li>
       <li><a href="#conclusion" data-i18n="nav_conclusion">Síntesis</a></li>
     </ul>
     
@@ -1727,6 +1687,8 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) {
   <a href="#historia" data-i18n="nav_historia">Historia</a>
   <a href="#timeline" data-i18n="nav_colapso">Colapso</a>
   <a href="#bitacora" data-i18n="nav_bitacora">Bitácora</a>
+  <a href="#voces-cuba" data-i18n="nav_voces">Voces</a>
+  <a href="#glosario" data-i18n="nav_glosario">Glosario</a>
   <a href="#conclusion" data-i18n="nav_conclusion">Síntesis</a>
 </div>
 
@@ -1744,11 +1706,6 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) {
   <p class="hero-subtitle" data-i18n="hero_subtitle">
     Reduciendo y simplificando el ruido informativo en una crisis compleja: triangulación de balances contables de GAESA, desinversión agraria y el impacto de las sanciones internacionales.
   </p>
-
-  <div class="tesis-badge">
-    <span class="dot"></span>
-    <span data-i18n="hero_badge">Triangulación de Fuentes · Auditoría Contable 2026 · Trazabilidad Periodística</span>
-  </div>
 
   <div class="hero-scroll-hint">
     <span data-i18n="hero_scroll">Desplázate para explorar</span>
@@ -2075,6 +2032,64 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) {
 
 </section>
 
+<!-- ════════════════════════════════════ VOCES EN CONTRASTE (Cuba, 28-dic-2026) ═ -->
+<section id="voces-cuba">
+  <div class="container">
+    <div class="section-label reveal" data-i18n="vc_label">Módulo 4b · Voces en Contraste</div>
+    <h2 class="section-title reveal" data-i18n="vc_title">El ataque a Cuba: tres voces, un acontecimiento</h2>
+    <p class="reveal" style="color:var(--text-muted); margin-bottom:30px; max-width:72ch;" data-i18n="vc_desc">
+      Un mismo acontecimiento se cuenta de formas distintas según quién habla. Esta sección separa las declaraciones de cada parte y las compara con la evidencia independiente, sin mezclar afirmaciones con hechos comprobados.
+    </p>
+
+    <!-- Resumen de verificación -->
+    <div class="reveal" style="margin-bottom:34px; padding:20px 24px; border-left:4px solid var(--accent); background:rgba(27,30,36,0.03); border-radius:0 4px 4px 0; max-width:72ch;">
+      <div style="font-family:var(--font-mono); font-size:12.5px; letter-spacing:1.5px; color:var(--accent); text-transform:uppercase; margin-bottom:10px;" data-i18n="vc_verify_label">Estado de la evidencia (28-dic-2026)</div>
+      <p style="font-size:14.5px; line-height:1.6; color:var(--text-primary); margin:0;" data-i18n="vc_verify_desc">
+        <strong>Confirmado:</strong> el ataque ocurrió la madrugada del 28 de diciembre de 2026 contra instalaciones en el puerto de La Habana; hubo una persona herida (EFE, AP, Al Jazeera).
+        <br><strong>Afirmación de parte no corroborada:</strong> que Cuba tuviera un programa ofensivo de drones y misiles (justificación de EE. UU.; sin evidencia independiente).
+        <br><strong>Versión de parte:</strong> la negación de Cuba y su caracterización del ataque como ilegal (Gobierno cubano).
+        <br><strong>Pendiente de corroboración:</strong> alcance real de daños y existencia del supuesto programa de armas.
+      </p>
+    </div>
+
+    <div class="voces-grid reveal" style="display:grid; grid-template-columns:1fr; gap:16px; margin-bottom:10px;">
+      <div class="voz-card" style="border:1px solid var(--border); border-radius:4px; padding:24px; background:var(--surface);">
+        <div style="font-family:var(--font-mono); font-size:12.5px; letter-spacing:1.5px; text-transform:uppercase; color:var(--color-critico); margin-bottom:8px; font-weight:700;" data-i18n="vc_us">Voz de Estados Unidos (parte atacante)</div>
+        <div style="display:inline-block; font-family:var(--font-mono); font-size:11.5px; padding:3px 8px; border:1px solid var(--color-critico); color:var(--color-critico); border-radius:3px; margin-bottom:12px; font-weight:700;" data-i18n="vc_us_state">Afirmación de parte — no corroborada</div>
+        <h4 style="font-family:var(--font-display); font-size:17px; color:var(--text-primary); margin-bottom:8px;" data-i18n="vc_us_head">Donald Trump, Marco Rubio y Pete Hegseth</h4>
+        <p style="font-size:14px; line-height:1.6; color:var(--text-muted); margin-bottom:10px;" data-i18n="vc_us_txt">
+          "Éxito total" e "impecable"; se eliminó el programa de drones y misiles de Cuba; es solo una "primera fase" y advierte de una respuesta "paralizante, devastadora y abrumadora" si Cuba responde. Se acusa a Cuba de adquirir y probar drones de ataque de forma encubierta, sin presentar evidencia pública.
+        </p>
+        <p style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted); margin:0;" data-i18n="vc_us_src">Fuente: comparecencia de Trump en Mar-a-Lago, 28-dic-2026 · Declaraciones de Hegseth (X) y Rubio</p>
+      </div>
+
+      <div class="voz-card" style="border:1px solid var(--border); border-radius:4px; padding:24px; background:var(--surface);">
+        <div style="font-family:var(--font-mono); font-size:12.5px; letter-spacing:1.5px; text-transform:uppercase; color:var(--color-oficial); margin-bottom:8px; font-weight:700;" data-i18n="vc_cu">Voz de Cuba (parte atacada)</div>
+        <div style="display:inline-block; font-family:var(--font-mono); font-size:11.5px; padding:3px 8px; border:1px solid var(--color-oficial); color:var(--color-oficial); border-radius:3px; margin-bottom:12px; font-weight:700;" data-i18n="vc_cu_state">Versión de parte</div>
+        <h4 style="font-family:var(--font-display); font-size:17px; color:var(--text-primary); margin-bottom:8px;" data-i18n="vc_cu_head">Miguel Díaz-Canel y Ernesto Soberón</h4>
+        <p style="font-size:14px; line-height:1.6; color:var(--text-muted); margin-bottom:10px;" data-i18n="vc_cu_txt">
+          Califica el ataque de "cobarde, ilegal" basado en un "pretexto engañoso"; niega que Cuba fabrique armas ofensivas o amenace a EE. UU.; anuncia la ruptura de relaciones diplomáticas con Washington y activa el Consejo de Defensa Nacional, reivindicando el "derecho soberano" a la legítima defensa.
+        </p>
+        <p style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted); margin:0;" data-i18n="vc_cu_src">Fuente: locución de Díaz-Canel y declaración de Soberón ante la ONU, 28-dic-2026</p>
+      </div>
+
+      <div class="voz-card" style="border:1px solid var(--border); border-radius:4px; padding:24px; background:var(--surface);">
+        <div style="font-family:var(--font-mono); font-size:12.5px; letter-spacing:1.5px; text-transform:uppercase; color:var(--color-tecnico); margin-bottom:8px; font-weight:700;" data-i18n="vc_in">Voces independientes y organismos internacionales</div>
+        <div style="display:inline-block; font-family:var(--font-mono); font-size:11.5px; padding:3px 8px; border:1px solid var(--color-tecnico); color:var(--color-tecnico); border-radius:3px; margin-bottom:12px; font-weight:700;" data-i18n="vc_in_state">Confirmado / pendiente</div>
+        <h4 style="font-family:var(--font-display); font-size:17px; color:var(--text-primary); margin-bottom:8px;" data-i18n="vc_in_head">AP, AFP, EFE, Al Jazeera, ONU (Volker Türk, António Guterres)</h4>
+        <p style="font-size:14px; line-height:1.6; color:var(--text-muted); margin-bottom:10px;" data-i18n="vc_in_txt">
+          Corroboran el ataque, la fecha, los objetivos generales y una persona herida. AP advierte que "no está claro si Cuba posee realmente un programa de drones y misiles". El alto comisionado de la ONU para los Derechos Humanos y el secretario general condenan el ataque como violación del derecho internacional; Rusia, China y Brasil piden una reunión urgente del Consejo de Seguridad.
+        </p>
+        <p style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted); margin:0;" data-i18n="vc_in_src">Fuente: AP, AFP, EFE, Al Jazeera, ONU, 28-dic-2026</p>
+      </div>
+    </div>
+
+    <p class="reveal" style="margin-top:30px; color:var(--text-muted); font-size:14px; max-width:72ch;" data-i18n="vc_note">
+      La superposición de estas voces permite al lector ver dónde coinciden los hechos y dónde entran en fricción las narrativas. Ninguna voz se presenta como verdad absoluta; el peso de cada afirmación depende de su respaldo documental.
+    </p>
+  </div>
+</section>
+
 <!-- ════════════════════════════════ MARCO TEÓRICO ═══ -->
 <section id="marco-teorico">
   <div class="container">
@@ -2298,6 +2313,7 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) {
       <button class="bitacora-filter-btn" onclick="filterBitacora('gaesa', this)" data-i18n="filter_gaesa">GAESA / Finanzas</button>
       <button class="bitacora-filter-btn" onclick="filterBitacora('alimentaria', this)" data-i18n="filter_alimentaria">Seguridad Alimentaria</button>
       <button class="bitacora-filter-btn" onclick="filterBitacora('sector_privado', this)" data-i18n="filter_privado">Sector Privado / Remesas</button>
+      <button class="bitacora-filter-btn" onclick="filterBitacora('conflicto_armado', this)" data-i18n="filter_conflicto">Conflicto armado</button>
     </div>
 
     <!-- Timeline de hitos periodísticos -->
@@ -2423,9 +2439,88 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) {
         </div>
       </div>
 
+      <!-- Hito 7: Ataque EE. UU. a Cuba, 28 de diciembre de 2026 -->
+      <div class="bitacora-card" data-category="conflicto_armado">
+        <div class="bitacora-card-header">
+          <span class="bitacora-date" data-i18n="bit7_date">28 de diciembre de 2026</span>
+          <span class="bitacora-verdict-badge" data-i18n="bit7_badge">Escalada Armada</span>
+        </div>
+        <h3 class="bitacora-title" data-i18n="bit7_title">Ataque militar de Estados Unidos contra instalaciones en La Habana, Cuba</h3>
+        <p class="bitacora-desc" data-i18n="bit7_desc">
+          La madrugada del 28 de diciembre de 2026, el Ejército de EE. UU. bajo el Comando Sur (SOUTHCOM) lanzó un ataque de precisión con cazas F-35 contra una instalación del sistema empresarial de las Fuerzas Armadas Revolucionarias y un astillero naval en el puerto de La Habana, destruyendo cuatro almacenes y dejando una persona herida. EE. UU. justifica la operación para eliminar un presunto programa de drones y misiles de Cuba; Cuba lo niega y rompió relaciones diplomáticas con Washington.
+        </p>
+        <div class="bitacora-triangulacion">
+          <span><strong>Hecho confirmado:</strong> Ataque, fecha, objetivos y una herida (EFE, AP, Al Jazeera).</span>
+          <span><strong>No corroborado:</strong> programa ofensivo de drones/misiles de Cuba (justificación de EE. UU. sin evidencia independiente).</span>
+        </div>
+        <div class="bitacora-impact">
+          <strong data-i18n="bit_impact_label">Estado de verificación:</strong>
+          <span data-i18n="bit7_impact">Hecho del ataque: confirmado. Justificación de EE. UU.: afirmación de parte no corroborada. Posición de Cuba: versión de parte. Se introduce un factor de conflicto armado que reconfigura el tablero geopolítico sin alterar las hipótesis económicas sobre GAESA.</span>
+        </div>
+        <div style="margin-top:12px; font-family:var(--font-mono); font-size:12px; color:var(--text-muted);">
+          <span>📄 Evidencia detallada con trazabilidad de 8 campos: <em>data/bitacora.json → hito-2026-12-28-eeuu-ataque-cuba</em></span>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
+
+<!-- ════════════════════════════════════ GLOSARIO ═══ -->
+<section id="glosario">
+  <div class="container">
+    <div class="section-label reveal" data-i18n="gl_label">Glosario Amigable</div>
+    <h2 class="section-title reveal" data-i18n="gl_title">Conceptos que conviene conocer</h2>
+    <p class="reveal" style="color:var(--text-muted); margin-bottom:24px; max-width:72ch;" data-i18n="gl_desc">
+      Se explican los términos geopolíticos, económicos, militares y jurídicos cuando aparecen por primera vez. Esta lista sirve de referencia rápida para lectores de cualquier edad, incluidos adolescentes desde los 12 años.
+    </p>
+    <div class="glosario-grid reveal" style="display:grid; grid-template-columns:1fr; gap:10px; margin-bottom:8px;">
+      <div class="glosario-item" style="border:1px solid var(--border); border-radius:4px; padding:14px 18px; background:var(--surface);">
+        <div style="font-family:var(--font-mono); font-size:13px; letter-spacing:1px; color:var(--text-primary); font-weight:700; margin-bottom:2px;" data-i18n="gl_embargo">Embargo</div>
+        <p style="font-size:13.5px; line-height:1.5; color:var(--text-muted); margin:0;" data-i18n="gl_embargo_d">Conjunto de sanciones comerciales y financieras que impiden o encarecen el intercambio de bienes, servicios y dinero entre dos países. En este caso, el embargo de Estados Unidos a Cuba lleva más de seis décadas.</p>
+      </div>
+      <div class="glosario-item" style="border:1px solid var(--border); border-radius:4px; padding:14px 18px; background:var(--surface);">
+        <div style="font-family:var(--font-mono); font-size:13px; letter-spacing:1px; color:var(--text-primary); font-weight:700; margin-bottom:2px;" data-i18n="gl_monopsonio">Monopsonio</div>
+        <p style="font-size:13.5px; line-height:1.5; color:var(--text-muted); margin:0;" data-i18n="gl_monopsonio_d">Cuando un solo comprador domina un mercado, por lo que puede imponer los precios y condiciones a todos los vendedores. GAESA actúa como monopsonio de divisas e insumos en Cuba.</p>
+      </div>
+      <div class="glosario-item" style="border:1px solid var(--border); border-radius:4px; padding:14px 18px; background:var(--surface);">
+        <div style="font-family:var(--font-mono); font-size:13px; letter-spacing:1px; color:var(--text-primary); font-weight:700; margin-bottom:2px;" data-i18n="gl_soberania">Soberanía</div>
+        <p style="font-size:13.5px; line-height:1.5; color:var(--text-muted); margin:0;" data-i18n="gl_soberania_d">Facultad de un Estado para gobernarse por sí mismo, sin interferencia de otros países. Cuba la invoca frente al ataque de EE. UU.; EE. UU. invoca su "seguridad nacional" a 90 millas de distancia.</p>
+      </div>
+      <div class="glosario-item" style="border:1px solid var(--border); border-radius:4px; padding:14px 18px; background:var(--surface);">
+        <div style="font-family:var(--font-mono); font-size:13px; letter-spacing:1px; color:var(--text-primary); font-weight:700; margin-bottom:2px;" data-i18n="gl_doctrina">Doctrina Monroe</div>
+        <p style="font-size:13.5px; line-height:1.5; color:var(--text-muted); margin:0;" data-i18n="gl_doctrina_d">Política de Estados Unidos de 1823 que considera al continente americano como su esfera de influencia y se opone a la intervención de potencias europeas. Trump la invoca como una "doctrina Monroe renovada" para justificar su acción sobre Cuba.</p>
+      </div>
+      <div class="glosario-item" style="border:1px solid var(--border); border-radius:4px; padding:14px 18px; background:var(--surface);">
+        <div style="font-family:var(--font-mono); font-size:13px; letter-spacing:1px; color:var(--text-primary); font-weight:700; margin-bottom:2px;" data-i18n="gl_gaesa">GAESA</div>
+        <p style="font-size:13.5px; line-height:1.5; color:var(--text-muted); margin:0;" data-i18n="gl_gaesa_d">Grupo de Administración Empresarial S.A., conglomerado empresarial de las Fuerzas Armadas de Cuba que controla turismo, finanzas, comercio exterior y otros sectores. Opera sin auditoría pública independiente.</p>
+      </div>
+      <div class="glosario-item" style="border:1px solid var(--border); border-radius:4px; padding:14px 18px; background:var(--surface);">
+        <div style="font-family:var(--font-mono); font-size:13px; letter-spacing:1px; color:var(--text-primary); font-weight:700; margin-bottom:2px;" data-i18n="gl_afirmacion">Afirmación de parte vs. hecho confirmado</div>
+        <p style="font-size:13.5px; line-height:1.5; color:var(--text-muted); margin:0;" data-i18n="gl_afirmacion_d">Una afirmación de parte es lo que declara un actor interesado (un gobierno, una empresa). Un hecho confirmado está respaldado por fuentes independientes. En este sitio se distingue claramente entre ambos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════ VOZ DEL AUTOR ═══ -->
+<section id="voz-autor">
+  <div class="container">
+    <div class="section-label reveal" data-i18n="va_label">Voz del Autor</div>
+    <h2 class="section-title reveal" data-i18n="va_title">Una opinión, claramente identificada</h2>
+    <div class="voz-autor reveal" style="max-width:72ch;">
+      <span class="autor-etiqueta" data-i18n="va_etiqueta">Opinión del autor — no es un hecho verificado</span>
+      <p data-i18n="va_text">
+        Considero que la crisis de Cuba no puede entenderse escogiendo un bando. El embargo de Estados Unidos es un factor real y severo, y al mismo tiempo el monopolio militar GAESA ha desinvertido en agricultura y salud mientras acumula reservas en el extranjero. Ambas cosas son verdad a la vez, y no se excluyen. Mi opinión personal es que cualquier solución duradera requiere, al mismo tiempo, levantar las medidas que asfixian a la población civil y desmontar el control opaco de las divisas y los insumos. Esta es una interpretación mía, no una conclusión de las fuentes, y el lector está invitado a cotejarla con los datos y evidencias que presenta esta publicación.
+      </p>
+      <p style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted); margin-top:10px;" data-i18n="va_note">
+        Esta sección está redactada en voz literaria y expresa únicamente la perspectiva del autor. Está separada de los reportes de datos (monoespaciados) y de la narración informativa (sans-serif) para que nunca se confunda con un hecho verificado.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════ CONCLUSIÓN / SÍNTESIS ═ -->
 
 <!-- ══════════════════════════════════ CONCLUSIÓN / SÍNTESIS ═ -->
 <section id="conclusion">
@@ -2554,6 +2649,8 @@ const translations = {
     nav_historia: "Historia Larga",
     nav_colapso: "Colapso",
     nav_bitacora: "Bitácora",
+    nav_voces: "Voces en Contraste",
+    nav_glosario: "Glosario",
     nav_conclusion: "Síntesis",
     nav_fuentes: "Fuentes",
     hero_tag: "Investigación geopolítica · 2026",
@@ -2760,6 +2857,53 @@ const translations = {
     bit6_title: "Ocupación hotelera de Gaviota entre 25% y 30%: elefantes blancos frente al colapso agrario",
     bit6_desc: "Estadísticas oficiales de la ONEI analizadas por Pedro Monreal demuestran que la inversión en hoteles supera hasta 14 veces la destinada a agricultura, a pesar de que las habitaciones permanecen mayoritariamente vacías.",
     bit6_impact: "Matiza la Tesis 3: GAESA no opera como un cartel capitalista eficiente que maximiza rentas, sino como una estructura autoritaria que destruye capital en activos improductivos mientras la población sufre escasez alimentaria.",
+    bit7_date: "28 de diciembre de 2026",
+    bit7_badge: "Escalada Armada",
+    bit7_title: "Ataque militar de Estados Unidos contra instalaciones en La Habana, Cuba",
+    bit7_desc: "La madrugada del 28 de diciembre de 2026, el Ejército de EE. UU. bajo el Comando Sur (SOUTHCOM) lanzó un ataque de precisión con cazas F-35 contra una instalación del sistema empresarial de las Fuerzas Armadas Revolucionarias y un astillero naval en el puerto de La Habana, destruyendo cuatro almacenes y dejando una persona herida. EE. UU. justifica la operación para eliminar un presunto programa de drones y misiles de Cuba; Cuba lo niega y rompió relaciones diplomáticas con Washington.",
+    bit7_impact: "Hecho del ataque: confirmado. Justificación de EE. UU.: afirmación de parte no corroborada. Posición de Cuba: versión de parte. Se introduce un factor de conflicto armado que reconfigura el tablero geopolítico sin alterar las hipótesis económicas sobre GAESA.",
+    filter_conflicto: "Conflicto armado",
+    vc_label: "Módulo 4b · Voces en Contraste",
+    vc_title: "El ataque a Cuba: tres voces, un acontecimiento",
+    vc_desc: "Un mismo acontecimiento se cuenta de formas distintas según quién habla. Esta sección separa las declaraciones de cada parte y las compara con la evidencia independiente, sin mezclar afirmaciones con hechos comprobados.",
+    vc_verify_label: "Estado de la evidencia (28-dic-2026)",
+    vc_verify_desc: "<strong>Confirmado:</strong> el ataque ocurrió la madrugada del 28 de diciembre de 2026 contra instalaciones en el puerto de La Habana; hubo una persona herida (EFE, AP, Al Jazeera).<br><strong>Afirmación de parte no corroborada:</strong> que Cuba tuviera un programa ofensivo de drones y misiles (justificación de EE. UU.; sin evidencia independiente).<br><strong>Versión de parte:</strong> la negación de Cuba y su caracterización del ataque como ilegal (Gobierno cubano).<br><strong>Pendiente de corroboración:</strong> alcance real de daños y existencia del supuesto programa de armas.",
+    vc_us: "Voz de Estados Unidos (parte atacante)",
+    vc_us_state: "Afirmación de parte — no corroborada",
+    vc_us_head: "Donald Trump, Marco Rubio y Pete Hegseth",
+    vc_us_txt: "«Éxito total» e «impecable»; se eliminó el programa de drones y misiles de Cuba; es solo una «primera fase» y advierte de una respuesta «paralizante, devastadora y abrumadora» si Cuba responde. Se acusa a Cuba de adquirir y probar drones de ataque de forma encubierta, sin presentar evidencia pública.",
+    vc_us_src: "Fuente: comparecencia de Trump en Mar-a-Lago, 28-dic-2026 · Declaraciones de Hegseth (X) y Rubio",
+    vc_cu: "Voz de Cuba (parte atacada)",
+    vc_cu_state: "Versión de parte",
+    vc_cu_head: "Miguel Díaz-Canel y Ernesto Soberón",
+    vc_cu_txt: "Califica el ataque de «cobarde, ilegal» basado en un «pretexto engañoso»; niega que Cuba fabrique armas ofensivas o amenace a EE. UU.; anuncia la ruptura de relaciones diplomáticas con Washington y activa el Consejo de Defensa Nacional, reivindicando el «derecho soberano» a la legítima defensa.",
+    vc_cu_src: "Fuente: locución de Díaz-Canel y declaración de Soberón ante la ONU, 28-dic-2026",
+    vc_in: "Voces independientes y organismos internacionales",
+    vc_in_state: "Confirmado / pendiente",
+    vc_in_head: "AP, AFP, EFE, Al Jazeera, ONU (Volker Türk, António Guterres)",
+    vc_in_txt: "Corroboran el ataque, la fecha, los objetivos generales y una persona herida. AP advierte que «no está claro si Cuba posee realmente un programa de drones y misiles». El alto comisionado de la ONU para los Derechos Humanos y el secretario general condenan el ataque como violación del derecho internacional; Rusia, China y Brasil piden una reunión urgente del Consejo de Seguridad.",
+    vc_in_src: "Fuente: AP, AFP, EFE, Al Jazeera, ONU, 28-dic-2026",
+    vc_note: "La superposición de estas voces permite al lector ver dónde coinciden los hechos y dónde entran en fricción las narrativas. Ninguna voz se presenta como verdad absoluta; el peso de cada afirmación depende de su respaldo documental.",
+    gl_label: "Glosario Amigable",
+    gl_title: "Conceptos que conviene conocer",
+    gl_desc: "Se explican los términos geopolíticos, económicos, militares y jurídicos cuando aparecen por primera vez. Esta lista sirve de referencia rápida para lectores de cualquier edad, incluidos adolescentes desde los 12 años.",
+    gl_embargo: "Embargo",
+    gl_embargo_d: "Conjunto de sanciones comerciales y financieras que impiden o encarecen el intercambio de bienes, servicios y dinero entre dos países. En este caso, el embargo de Estados Unidos a Cuba lleva más de seis décadas.",
+    gl_monopsonio: "Monopsonio",
+    gl_monopsonio_d: "Cuando un solo comprador domina un mercado, por lo que puede imponer los precios y condiciones a todos los vendedores. GAESA actúa como monopsonio de divisas e insumos en Cuba.",
+    gl_soberania: "Soberanía",
+    gl_soberania_d: "Facultad de un Estado para gobernarse por sí mismo, sin interferencia de otros países. Cuba la invoca frente al ataque de EE. UU.; EE. UU. invoca su \"seguridad nacional\" a 90 millas de distancia.",
+    gl_doctrina: "Doctrina Monroe",
+    gl_doctrina_d: "Política de Estados Unidos de 1823 que considera al continente americano como su esfera de influencia y se opone a la intervención de potencias europeas. Trump la invoca como una \"doctrina Monroe renovada\" para justificar su acción sobre Cuba.",
+    gl_gaesa: "GAESA",
+    gl_gaesa_d: "Grupo de Administración Empresarial S.A., conglomerado empresarial de las Fuerzas Armadas de Cuba que controla turismo, finanzas, comercio exterior y otros sectores. Opera sin auditoría pública independiente.",
+    gl_afirmacion: "Afirmación de parte vs. hecho confirmado",
+    gl_afirmacion_d: "Una afirmación de parte es lo que declara un actor interesado (un gobierno, una empresa). Un hecho confirmado está respaldado por fuentes independientes. En este sitio se distingue claramente entre ambos.",
+    va_label: "Voz del Autor",
+    va_title: "Una opinión, claramente identificada",
+    va_etiqueta: "Opinión del autor — no es un hecho verificado",
+    va_text: "Considero que la crisis de Cuba no puede entenderse escogiendo un bando. El embargo de Estados Unidos es un factor real y severo, y al mismo tiempo el monopolio militar GAESA ha desinvertido en agricultura y salud mientras acumula reservas en el extranjero. Ambas cosas son verdad a la vez, y no se excluyen. Mi opinión personal es que cualquier solución duradera requiere, al mismo tiempo, levantar las medidas que asfixian a la población civil y desmontar el control opaco de las divisas y los insumos. Esta es una interpretación mía, no una conclusión de las fuentes, y el lector está invitado a cotejarla con los datos y evidencias que presenta esta publicación.",
+    va_note: "Esta sección está redactada en voz literaria y expresa únicamente la perspectiva del autor. Está separada de los reportes de datos (monoespaciados) y de la narración informativa (sans-serif) para que nunca se confunda con un hecho verificado.",
     fnt_label: "Triangulación de Fuentes",
     fnt_title: "Espectro y sesgos documentados",
     fnt_desc: "El rigor metodológico no desecha fuentes con intereses definidos; las sitúa dentro del espectro analítico declarando explícitamente sus incentivos para destilar información real del ruido de propaganda.",
@@ -2853,18 +2997,6 @@ const translations = {
     aria_close_modal: "Cerrar modal de entidad",
     aria_lang_es: "Cambiar idioma a español",
     aria_lang_en: "Cambiar idioma a inglés",
-    logro_m1: "🔓 LOGRO DESBLOQUEADO: Entendimiento del Espectro (Nivel 1/5)",
-    logro_m2: "🔓 LOGRO DESBLOQUEADO: Alfabetización de Datos (Nivel 2/5)",
-    logro_m3: "🔓 LOGRO DESBLOQUEADO: Estructura del Holding (Nivel 3/5)",
-    logro_m4: "🔓 LOGRO DESBLOQUEADO: Triangulación Geopolítica (Nivel 4/5)",
-    logro_m5: "🔓 LOGRO DESBLOQUEADO: Raíces Históricas de la crisis (Nivel 5/5)",
-    logro_m6: "🏆 NIVEL MÁXIMO ALCANZADO: Analista de Complejidad Institucional",
-    recall_q1: "¿Cómo difiere la Tesis de Captura de la Tesis de Ruptura?",
-    recall_a1: "Respuesta rápida: La Tesis de Ruptura sostiene que el socialismo es un mero marketing para un capitalismo corporativo militar. La Tesis de Captura argumenta que existen fuerzas reales de mercado informal, pero que GAESA las somete a una extracción monopolista coercitiva.",
-    recall_q2: "¿Por qué GAESA es calificada como un monopsonio y no solo un monopolio de venta?",
-    recall_a2: "Respuesta rápida: Porque GAESA opera como el único comprador legal autorizado de divisas (vía remesas controladas) y controla de forma exclusiva las importaciones de insumos agrícolas, obligando a los productores a transferirle su excedente comercial de manera indirecta.",
-    recall_q3: "¿Por qué la crisis de desabastecimiento en Cuba no es solo una coyuntura temporal reciente?",
-    recall_a3: "Respuesta rápida: Porque responde a una vulnerabilidad alimentaria y estructural de larga data en la isla, caracterizada por la subordinación a enclaves extractivos externos (colonia, URSS, Venezuela) y la falta secular de incentivos para la producción agrícola local autónoma."
   },
   en: {
     nav_logo: "Cuba · Analysis",
@@ -2876,6 +3008,8 @@ const translations = {
     nav_historia: "Deep History",
     nav_colapso: "Collapse",
     nav_bitacora: "Evidence Log",
+    nav_voces: "Voices in Contrast",
+    nav_glosario: "Glossary",
     nav_conclusion: "Synthesis",
     nav_fuentes: "Sources",
     hero_tag: "Geopolitical Investigation · 2026",
@@ -3051,6 +3185,7 @@ const translations = {
     filter_gaesa: "GAESA / Finance",
     filter_alimentaria: "Food Security",
     filter_privado: "Private Sector / Remittances",
+    filter_conflicto: "Armed conflict",
     bit_impact_label: "Impact on Site Hypotheses:",
     bit1_date: "September 03, 2026",
     bit1_badge: "Geopolitical Escalation",
@@ -3082,6 +3217,52 @@ const translations = {
     bit6_title: "Gaviota hotel occupancy between 25% and 30%: white elephants amidst agricultural collapse",
     bit6_desc: "Official ONEI statistics analyzed by Pedro Monreal show hotel investment exceeded agricultural investment by up to 14x, even while rooms remained largely vacant.",
     bit6_impact: "Refines Thesis 3: GAESA does not operate as an efficient profit-maximizing cartel, but as an authoritarian bureaucracy destroying capital in unproductive white elephants while the population starves.",
+    bit7_date: "December 28, 2026",
+    bit7_badge: "Armed Escalation",
+    bit7_title: "U.S. military strike against installations in Havana, Cuba",
+    bit7_desc: "In the early hours of December 28, 2026, the U.S. Army under Southern Command (SOUTHCOM) launched a precision strike with F-35 jets against an installation of the Cuban Revolutionary Armed Forces' business system and a naval shipyard in Havana's port, destroying four warehouses and leaving one person injured. The U.S. justifies the operation to eliminate an alleged Cuban drone and missile program; Cuba denies it and severed diplomatic relations with Washington.",
+    bit7_impact: "Attack fact: confirmed. U.S. justification: uncorroborated claim by a party. Cuba's position: party's account. An armed-conflict factor is introduced that reconfigures the geopolitical board without altering the economic hypotheses on GAESA.",
+    vc_label: "Module 4b · Voices in Contrast",
+    vc_title: "The attack on Cuba: three voices, one event",
+    vc_desc: "The same event is told differently depending on who speaks. This section separates each party's statements and compares them with independent evidence, without mixing claims with proven facts.",
+    vc_verify_label: "Evidence status (December 28, 2026)",
+    vc_verify_desc: "<strong>Confirmed:</strong> the attack took place in the early hours of December 28, 2026 against installations in Havana's port; one person was injured (EFE, AP, Al Jazeera).<br><strong>Uncorroborated claim by a party:</strong> that Cuba had an offensive drone and missile program (U.S. justification; no independent evidence).<br><strong>Party's account:</strong> Cuba's denial and characterization of the attack as illegal (Cuban government).<br><strong>Pending corroboration:</strong> actual extent of damage and existence of the alleged weapons program.",
+    vc_us: "Voice of the United States (attacking party)",
+    vc_us_state: "Party claim — uncorroborated",
+    vc_us_head: "Donald Trump, Marco Rubio and Pete Hegseth",
+    vc_us_txt: "«Total success» and «impeccable»; the Cuban drone and missile program was eliminated; it is only a «first phase» and he warns of a «crippling, devastating and overwhelming» response if Cuba retaliates. He accuses Cuba of covertly acquiring and testing attack drones, without presenting public evidence.",
+    vc_us_src: "Source: Trump's appearance at Mar-a-Lago, December 28, 2026 · Statements by Hegseth (X) and Rubio",
+    vc_cu: "Voice of Cuba (attacked party)",
+    vc_cu_state: "Party's account",
+    vc_cu_head: "Miguel Díaz-Canel and Ernesto Soberón",
+    vc_cu_txt: "He describes the attack as «cowardly, illegal» based on a «deceptive pretext»; denies that Cuba manufactures offensive weapons or threatens the United States; announces the severance of diplomatic relations with Washington and activates the National Defense Council, claiming the «sovereign right» to legitimate defense.",
+    vc_cu_src: "Source: Díaz-Canel's address and Soberón's statement at the UN, December 28, 2026",
+    vc_in: "Independent voices and international organizations",
+    vc_in_state: "Confirmed / pending",
+    vc_in_head: "AP, AFP, EFE, Al Jazeera, UN (Volker Türk, António Guterres)",
+    vc_in_txt: "They corroborate the attack, the date, the general targets and one person injured. AP warns that «it is not clear whether Cuba actually has a drone and missile program». The UN High Commissioner for Human Rights and the Secretary-General condemn the attack as a violation of international law; Russia, China and Brazil request an urgent meeting of the Security Council.",
+    vc_in_src: "Source: AP, AFP, EFE, Al Jazeera, UN, December 28, 2026",
+    vc_note: "The superposition of these voices lets the reader see where the facts coincide and where the narratives enter into friction. No voice is presented as absolute truth; the weight of each claim depends on its documentary support.",
+    gl_label: "Friendly Glossary",
+    gl_title: "Concepts worth knowing",
+    gl_desc: "Geopolitical, economic, military and legal terms are explained when they first appear. This list is a quick reference for readers of any age, including teenagers from 12 years old.",
+    gl_embargo: "Embargo",
+    gl_embargo_d: "A set of commercial and financial sanctions that impede or raise the cost of exchanging goods, services and money between two countries. In this case, the U.S. embargo on Cuba has lasted more than six decades.",
+    gl_monopsonio: "Monopsony",
+    gl_monopsonio_d: "When a single buyer dominates a market and can therefore impose prices and conditions on all sellers. GAESA acts as a monopsony of foreign currency and inputs in Cuba.",
+    gl_soberania: "Sovereignty",
+    gl_soberania_d: "The capacity of a state to govern itself without interference from other countries. Cuba invokes it against the U.S. attack; the U.S. invokes its \"national security\" 90 miles away.",
+    gl_doctrina: "Monroe Doctrine",
+    gl_doctrina_d: "1823 U.S. policy that regards the Americas as its sphere of influence and opposes intervention by European powers. Trump invokes it as a \"renewed Monroe Doctrine\" to justify his action against Cuba.",
+    gl_gaesa: "GAESA",
+    gl_gaesa_d: "Grupo de Administración Empresarial S.A., a business conglomerate of Cuba's Revolutionary Armed Forces that controls tourism, finance, foreign trade and other sectors. It operates without independent public audit.",
+    gl_afirmacion: "Party claim vs. confirmed fact",
+    gl_afirmacion_d: "A party claim is what an interested actor (a government, a company) declares. A confirmed fact is backed by independent sources. This site clearly distinguishes between the two.",
+    va_label: "Author's Voice",
+    va_title: "An opinion, clearly identified",
+    va_etiqueta: "Author's opinion — not a verified fact",
+    va_text: "I consider that Cuba's crisis cannot be understood by picking a side. The U.S. embargo is a real and severe factor, and at the same time the military monopoly GAESA has disinvested in agriculture and health while accumulating reserves abroad. Both are true at once, and they do not exclude each other. My personal opinion is that any lasting solution requires, at the same time, lifting the measures that asphyxiate the civilian population and dismantling the opaque control of currency and inputs. This is my interpretation, not a conclusion of the sources, and the reader is invited to check it against the data and evidence presented in this publication.",
+    va_note: "This section is written in a literary voice and expresses only the author's perspective. It is separated from the data reports (monospaced) and the informative narrative (sans-serif) so that it is never confused with a verified fact.",
     fnt_label: "Source Triangulation",
     fnt_title: "Documented spectrum and biases",
     fnt_desc: "Methodological rigor does not discard sources with defined interests; it positions them within the analytical spectrum, explicitly stating their incentives to distill real information from propaganda noise.",
@@ -3175,18 +3356,6 @@ const translations = {
     aria_close_modal: "Close entity modal",
     aria_lang_es: "Switch language to Spanish",
     aria_lang_en: "Switch language to English",
-    logro_m1: "🔓 ACHIEVEMENT UNLOCKED: Understanding the Spectrum (Level 1/5)",
-    logro_m2: "🔓 ACHIEVEMENT UNLOCKED: Data Literacy (Level 2/5)",
-    logro_m3: "🔓 ACHIEVEMENT UNLOCKED: Structure of the Holding (Level 3/5)",
-    logro_m4: "🔓 ACHIEVEMENT UNLOCKED: Geopolitical Triangulation (Level 4/5)",
-    logro_m5: "🔓 ACHIEVEMENT UNLOCKED: Historical Roots of the Crisis (Level 5/5)",
-    logro_m6: "🏆 MAXIMUM LEVEL REACHED: Institutional Complexity Analyst",
-    recall_q1: "How does the Capture Thesis differ from the Rupture Thesis?",
-    recall_a1: "Quick answer: The Rupture Thesis argues that socialism is mere marketing for military corporate capitalism. The Capture Thesis argues that real informal market forces exist, but GAESA subjects them to coercive monopolistic extraction.",
-    recall_q2: "Why is GAESA classified as a monopsony and not just a sales monopoly?",
-    recall_a2: "Quick answer: Because GAESA operates as the sole authorized legal buyer of foreign exchange (via controlled remittances) and exclusively controls imports of agricultural inputs, forcing producers to transfer their commercial surplus indirectly.",
-    recall_q3: "Why is the shortage crisis in Cuba not just a recent temporary situation?",
-    recall_a3: "Quick answer: Because it responds to a long-standing food and structural vulnerability on the island, characterized by subordination to external extractive enclaves (colony, USSR, Venezuela) and a secular lack of incentives for autonomous local agricultural production."
   },
 };
 
@@ -3243,14 +3412,6 @@ function updateContent() {
     content.style.maxHeight = content.scrollHeight + 'px';
   }
 }
-
-// ── PROGRESS BAR ─────────────────────────────────────
-window.addEventListener('scroll', () => {
-  const scrollTop = window.scrollY;
-  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = (scrollTop / docHeight) * 100;
-  document.getElementById('progress-bar').style.width = progress + '%';
-});
 
 // ── NAVBAR ANIMATION ON SCROLL ───────────────────────
 const navElement = document.querySelector('nav');

@@ -103,6 +103,119 @@
         {"nombre": "Cubadata", "tipo": "Laboratorio de Datos Cívicos"}
       ],
       "impacto_hipotesis": "Confirma la Tesis 1 y 2 en el plano social: el 'marketing socialista' de la gratuidad universal encubre una privatización de facto y una economía sumergida donde el paciente financia los insumos ante el desvío de recursos estatales hacia GAESA."
+    },
+    {
+      "id": "hito-2026-12-28-eeuu-ataque-cuba",
+      "fecha": "2026-12-28",
+      "fecha_acontecimiento": "2026-12-28",
+      "categoria": "conflicto_armado",
+      "categoria_label": "Conflicto armado EE. UU.–Cuba",
+      "veredicto": "Escalada Armada",
+      "titulo": "Ataque militar de Estados Unidos contra instalaciones en La Habana, Cuba (28 de diciembre de 2026)",
+      "descripcion": "La madrugada del lunes 28 de diciembre de 2026 (03:00 h en Cuba, 07:00 GMT), el Ejército de Estados Unidos bajo el Comando Sur (SOUTHCOM) lanzó un ataque de precisión con cazas F-35 contra una instalación del sistema empresarial de las Fuerzas Armadas Revolucionarias y un astillero naval en el puerto de La Habana (zona Casablanca), destruyendo cuatro almacenes atribuidos al programa de drones y misiles de Cuba y dejando una persona herida. El presidente Donald Trump calificó la operación de 'éxito total' y 'primera fase', advirtiendo de una respuesta 'paralizante, devastadora y abrumadora' si Cuba responde. Cuba negó tener armas ofensivas, rompió relaciones diplomáticas con EE. UU., activó el Consejo de Defensa Nacional y detuvo al opositor Manuel Cuesta Morúa.",
+      "fuentes": [
+        {"nombre": "EFE", "tipo": "Agencia internacional"},
+        {"nombre": "Associated Press", "tipo": "Agencia internacional"},
+        {"nombre": "Al Jazeera", "tipo": "Medio internacional"},
+        {"nombre": "Departamento de Estado / Casa Blanca (EE. UU.)", "tipo": "Oficial EE. UU."},
+        {"nombre": "Gobierno de Cuba / Miguel Díaz-Canel", "tipo": "Oficial Cuba"},
+        {"nombre": "ONU (Volker Türk / António Guterres)", "tipo": "Organismo internacional"}
+      ],
+      "evidencias": [
+        {
+          "identificador": "EVA-2026-12-28-01",
+          "referencia_documental": "Agencia EFE, 'El Kremlin tacha de «agresión» el «ataque de precisión» estadounidense contra Cuba', 28-dic-2026",
+          "fuente_original": "EFE (agencia internacional de noticias), reportero en La Habana Ernesto Mastrascusa",
+          "fecha_publicacion": "2026-12-28",
+          "fecha_acontecimiento": "2026-12-28",
+          "declaracion": "Cazas F-35 del Comando Sur de EE. UU. atacaron una instalación del sistema empresarial de las FAR y un astillero naval en el puerto de La Habana; hubo una persona herida y daños materiales en cuatro almacenes.",
+          "perspectiva_e_intereses": "Agencia de noticias con mandato de informe directo de hechos; interés en precisión periodística y velocidad de publicación.",
+          "evidencias_independientes": "Corroborado por Al Jazeera, Associated Press (vía El Confidencial) y El Confidencial (directo minuto a minuto).",
+          "estado_verificacion": "Confirmado",
+          "observaciones": "Hecho del ataque, fecha, objetivos generales y una herida confirmados por múltiples fuentes independientes."
+        },
+        {
+          "identificador": "EVA-2026-12-28-02",
+          "referencia_documental": "Declaración de Donald Trump (presidente de EE. UU.), comparecencia en Mar-a-Lago, 28-dic-2026",
+          "fuente_original": "Donald Trump, presidente de Estados Unidos",
+          "fecha_publicacion": "2026-12-28",
+          "fecha_acontecimiento": "2026-12-28",
+          "declaracion": "La operación fue un 'éxito total' e 'impecable'; eliminó el programa de drones y misiles de Cuba; es solo una 'primera fase' y advirtió de una respuesta 'paralizante, devastadora y abrumadora' si Cuba responde.",
+          "perspectiva_e_intereses": "Actor atacante y ordenante de la operación; interés en legitimar la acción, justificar una posible escalada y fortalecer su posición política interna.",
+          "evidencias_independientes": "No corroborada independientemente (AP/El Confidencial señalan que no está claro si Cuba posee un programa de drones/misiles capaz de amenazar a EE. UU.).",
+          "estado_verificacion": "Afirmación de parte no corroborada",
+          "observaciones": "La destrucción de los almacenes es confirmada; la existencia de un 'programa ofensivo de drones y misiles' como justificación no está probada por fuentes independientes."
+        },
+        {
+          "identificador": "EVA-2026-12-28-03",
+          "referencia_documental": "Declaración de Pete Hegseth (secretario de Defensa/Guerra de EE. UU.), red social X, 28-dic-2026",
+          "fuente_original": "Pete Hegseth, secretario de Defensa de Estados Unidos",
+          "fecha_publicacion": "2026-12-28",
+          "fecha_acontecimiento": "2026-12-28",
+          "declaracion": "Cuba 'ha estado encubiertamente adquiriendo, ensamblando, almacenando y probando estos drones de ataque' (sin presentar evidencia); cualquier represalia será respondida con 'fuerza abrumadora'.",
+          "perspectiva_e_intereses": "Autoridad militar ejecutante del ataque; interés en justificar la operación y disuadir represalias.",
+          "evidencias_independientes": "No se aportó evidencia pública independiente de dicho programa encubierto.",
+          "estado_verificacion": "Afirmación de parte no corroborada",
+          "observaciones": "Afirmación sin evidencia documental pública adjunta; se presenta como versión de la parte atacante, no como hecho probado."
+        },
+        {
+          "identificador": "EVA-2026-12-28-04",
+          "referencia_documental": "Declaración de Miguel Díaz-Canel (presidente de Cuba), red social X y locución tras sesión del Consejo de Defensa Nacional, 28-dic-2026",
+          "fuente_original": "Miguel Díaz-Canel, presidente de la República de Cuba",
+          "fecha_publicacion": "2026-12-28",
+          "fecha_acontecimiento": "2026-12-28",
+          "declaracion": "El ataque es un 'golpe cobarde, ilegal' basado en un 'pretexto engañoso'; Cuba no fabrica armas ofensivas ni amenaza a EE. UU.; se rompen las relaciones diplomáticas con Washington; se reivindica el 'derecho soberano' a responder en legítima defensa.",
+          "perspectiva_e_intereses": "Gobierno atacado; interés en defender la soberanía, movilizar apoyo interno y presentar el ataque como agresión injustificada.",
+          "evidencias_independientes": "El hecho del ataque, la ruptura diplomática y la activación del Consejo de Defensa están corroborados por EFE, Al Jazeera y El Confidencial.",
+          "estado_verificacion": "Confirmado (hecho); versión política de parte",
+          "observaciones": "Los hechos materiales (ataque, una herida, ruptura diplomática) están confirmados; la negación de armas ofensivas es la posición de Cuba, no probada ni refutada de forma independiente."
+        },
+        {
+          "identificador": "EVA-2026-12-28-05",
+          "referencia_documental": "Declaración de Ernesto Soberón (embajador de Cuba ante la ONU), 28-dic-2026",
+          "fuente_original": "Ernesto Soberón, embajador de Cuba ante las Naciones Unidas",
+          "fecha_publicacion": "2026-12-28",
+          "fecha_acontecimiento": "2026-12-28",
+          "declaracion": "Cuba niega haber desarrollado o adquirido equipamiento militar ofensivo para atacar a EE. UU.; solicita reunión urgente del Consejo de Seguridad y de la Asamblea General de la ONU; califica la ofensiva de 'violación del derecho internacional y de la Carta de Naciones Unidas'.",
+          "perspectiva_e_intereses": "Representación diplomática de Cuba; interés en obtener condena internacional y activar mecanismos de la ONU.",
+          "evidencias_independientes": "Coincide con posiciones de Rusia, China, Brasil, el alto comisionado de la ONU Volker Türk y el secretario general António Guterres, que condenaron el ataque como violación del derecho internacional.",
+          "estado_verificacion": "Confirmado (hecho diplomático)",
+          "observaciones": "La solicitud de reunión de urgencia y la condena de múltiples actores internacionales están documentadas."
+        },
+        {
+          "identificador": "EVA-2026-12-28-06",
+          "referencia_documental": "Associated Press (vía El Confidencial, directo 28-dic-2026)",
+          "fuente_original": "Associated Press",
+          "fecha_publicacion": "2026-12-28",
+          "fecha_acontecimiento": "2026-12-28",
+          "declaracion": "No está claro si Cuba posee realmente un programa de drones y misiles capaz de amenazar a Estados Unidos.",
+          "perspectiva_e_intereses": "Agencia de noticias internacional independiente; interés en informar con cautela y no validar afirmaciones no probadas.",
+          "evidencias_independientes": "Contradice directamente la justificación central de EE. UU. sobre la existencia de un programa ofensivo de drones/misiles.",
+          "estado_verificacion": "Información pendiente de corroboración",
+          "observaciones": "Matiza la versión de EE. UU.; la capacidad ofensiva de Cuba sigue sin acreditarse por fuentes independientes."
+        },
+        {
+          "identificador": "EVA-2026-12-28-07",
+          "referencia_documental": "Comunicado del alto comisionado de la ONU para los Derechos Humanos, Volker Türk, y del secretario general António Guterres, 28-dic-2026",
+          "fuente_original": "Volker Türk (alto comisionado ONU DD.HH.) y António Guterres (secretario general ONU)",
+          "fecha_publicacion": "2026-12-28",
+          "fecha_acontecimiento": "2026-12-28",
+          "declaracion": "Condena los ataques estadounidenses contra Cuba como 'violación del derecho internacional'; llama a abstenerse de nuevas acciones militares y abrir una vía de diálogo.",
+          "perspectiva_e_intereses": "Organismos internacionales de derechos humanos; interés en la protección de civiles, el derecho internacional y la desescalada.",
+          "evidencias_independientes": "Corroborado por posiciones similares de Rusia, China, Brasil (Lula) y el Consejo de Europa.",
+          "estado_verificacion": "Confirmado (posición institucional)",
+          "observaciones": "Posición institucional documentada; no se pronuncia sobre la existencia del programa de armas de Cuba."
+        }
+      ],
+      "impacto_hipotesis": "El hito introduce un factor de conflicto armado directo que reconfigura el tablero geopolítico: refuerza el relato cubano de 'fortaleza sitiada' y la justificación de controles internos, mientras que EE. UU. lo enmarca dentro de una 'doctrina Monroe renovada'. No modifica las hipótesis económicas sobre GAESA, pero añade una variable de seguridad que debe contrastarse con la evidencia (la justificación del programa de drones no está corroborada).",
+      "historial_actualizacion": [
+        {
+          "fecha": "2026-12-28",
+          "autor": "Proyecto Cuba Narratives",
+          "accion": "Creación del hito con evidencias trianguladas",
+          "observaciones": "Hecho del ataque confirmado por múltiples fuentes independientes; justificación de EE. UU. (programa de drones ofensivos) no corroborada independientemente; se distingue entre hecho comprobado y afirmación de parte."
+        }
+      ]
     }
   ]
 }

@@ -9,6 +9,7 @@ import json
 import os
 import sys
 import re
+from collections import Counter
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -66,11 +67,45 @@ def check_json_files():
     required_bit_keys = ["id", "fecha", "categoria", "titulo", "fuentes", "impacto_hipotesis"]
     hitos_list = bitacora_data.get("hitos", [])
     log(f"Validando {len(hitos_list)} hitos periodísticos en la bitácora...")
+    hito_ids = []
     for idx, item in enumerate(hitos_list):
+        hito_id = item.get('id', f'sin-id-#{idx}')
+        hito_ids.append(hito_id)
         for key in required_bit_keys:
             if key not in item:
-                log(f"Hito #{idx} ({item.get('id', 'sin-id')}) carece del campo obligatorio '{key}'", "ERROR")
+                log(f"Hito #{idx} ({hito_id}) carece del campo obligatorio '{key}'", "ERROR")
                 errors += 1
+
+    # Detectar duplicidades de identificadores de hito
+    if len(hito_ids) != len(set(hito_ids)):
+        from collections import Counter
+        dups = [h for h, c in Counter(hito_ids).items() if c > 1]
+        log(f"Hitos duplicados en bitácora: {dups}", "ERROR")
+        errors += len(dups)
+    else:
+        log("No hay identificadores de hito duplicados", "SUCCESS")
+
+    # Validar estructura de evidencias (trazabilidad de 8 campos) cuando exista
+    required_ev_keys = [
+        "identificador", "referencia_documental", "fuente_original",
+        "fecha_publicacion", "fecha_acontecimiento", "declaracion",
+        "perspectiva_e_intereses", "evidencias_independientes",
+        "estado_verificacion", "observaciones"
+    ]
+    ev_errors = 0
+    for idx, item in enumerate(hitos_list):
+        if "evidencias" not in item:
+            continue
+        ev_list = item.get("evidencias", [])
+        log(f"Validando {len(ev_list)} evidencias del hito {item.get('id')}", "INFO")
+        for ev_idx, ev in enumerate(ev_list):
+            for key in required_ev_keys:
+                if key not in ev:
+                    log(f"Hito {item.get('id')} evidencia #{ev_idx} carece del campo obligatorio '{key}'", "ERROR")
+                    ev_errors += 1
+    if ev_errors == 0 and any("evidencias" in it for it in hitos_list):
+        log("Todas las evidencias contienen los campos de trazabilidad obligatorios", "SUCCESS")
+    errors += ev_errors
 
     return errors == 0
 

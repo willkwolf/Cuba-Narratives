@@ -95,8 +95,9 @@ Cuba-Narratives/
 |-- Fuentes.md                   Matriz exhaustiva de sesgos declarados y marco epistemologico
 |-- LECCIONES.md                 Directrices de UX, accesibilidad (a11y) y carga cognitiva
 |
-|-- index.html                   Infografia interactiva bilingue (ES/EN)
-|-- cuba-monopolio.html          Archivo historico y redireccion
+|-- SWOT.md                    Análisis FODA del sitio original y plan de intervención (ver §7 de este README para cambios implementados)
+|-- index.html                 Publicación interactiva bilingüe (ES/EN) con tres voces tipográficas
+|-- cuba-monopolio.html        Archivo histórico y redirección a index.html
 |
 |-- data/
 |   |-- indicadores.json         Metricas cuantitativas estructuradas y trazables
@@ -116,12 +117,49 @@ Cuba-Narratives/
 
 El proyecto opera como un sistema continuo y modular:
 
-* Estado actual: Desacoplamiento de datos completado (`data/`), integración de auditoría CI/CD funcional, módulo interactivo de bitácora desplegado y trazabilidad de indicadores verificada.
+* Estado actual: Intervención de cierre de línea editorial ejecutada y verificada (diciembre 2026). Datos desacoplados en `data/`, bitácora ampliada a 8 hitos (incluye el ataque de EE. UU. a Cuba del 28-dic-2026 con 7 evidencias trianguladas), sistema tipográfico de tres voces, glosario, sección de voces en contraste, matriz de fuentes diversificada en `Fuentes.md`, pipeline de auditoría ampliado y pasando, y despliegue en GitHub Pages operativo.
 * Siguiente fase: Automatización de alertas para nuevas filtraciones contables y reportes de organismos internacionales, y estandarización del pipeline para investigaciones comparadas multicaso en la región.
 
 ---
 
-## 7. Declaración de Independencia y Licencia
+## 7. Plan de Intervención y Cambios Implementados (diciembre 2026)
+
+### 7.1. Actualización de noticias y evidencia (Fase 1 — prioridad absoluta)
+Se investigó y documentó el hito **ataques militares de Estados Unidos contra objetivos en Cuba (28 de diciembre de 2026)** y las narrativas de los gobiernos involucrados. Se agregó el hito `hito-2026-12-28-eeuu-ataque-cuba` a `data/bitacora.json` con 7 evidencias, cada una con los 8 campos de trazabilidad exigidos (identificador/referencia, fuente original, fechas, declaración, perspectiva e intereses, evidencias independientes, estado de verificación, observaciones) plus historial de actualización.
+
+**Estado de verificación del hito:** el ataque, la fecha, los objetivos generales y una persona herida están **confirmados** por EFE, AP y Al Jazeera. La justificación central de EE. UU. (programa ofensivo de drones y misiles de Cuba) es una **afirmación de parte no corroborada** (AP advierte que no está claro si existe). La negación de Cuba es una **versión de parte**. Se distingue claramente entre hecho comprobado, afirmación de parte y pendiente de corroboración.
+
+### 7.2. Auditoría SWOT y plan de intervención
+Se elaboró el SWOT del sitio original (`SWOT.md`) centrado en accesibilidad, experiencia móvil, jerarquía visual, navegación, identificación de fuentes, capacidad de consulta de datos, voces editoriales y rendimiento. Se priorizaron hallazgos y se convirtieron en el plan de intervención ejecutado (ver `SWOT.md` §5).
+
+### 7.3. Accesibilidad y experiencia de lectura (WCAG 2.2 AA)
+* Texto principal ≥ 16 px (`clamp(16px, …)`), interlineado 1.6, prosa limitada a 72 caracteres de línea (`max-width: 72ch`) para evitar fatiga visual.
+* Separación suficiente entre párrafos y secciones; contraste de texto principal sobre fondo crema (>10:1).
+* Navegación por teclado, foco visible (`:focus-visible`), estructura semántica (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>`) y encabezados jerárquicos sin saltos.
+* No se transmite información solo por color; las tarjetas de fuentes y voces incluyen etiquetas de estado además del color.
+* Enlaces descriptivos, `lang` correcto, y experiencia verificada en pantallas móviles pequeñas (menús táctiles, modales, contadores, filtros de bitácora).
+
+### 7.4. Sistema tipográfico: tres voces editoriales
+* **Voz A — Reportes duros y datos críticos:** monoespaciada `IBM Plex Mono` (estadísticas, cifras económicas, cronologías, extractos documentales, evidencias).
+* **Voz B — Narración neutral:** sans-serif `Outfit` (tipografía principal; explicación periodística, antecedentes, contexto histórico).
+* **Voz C — Voz literaria y opinión del autor:** serif `Source Serif 4` (reflexiones e interpretaciones propias, claramente identificadas como opinión, nunca como hecho verificado).
+Todas las fuentes son libres (OFL/SIL), con soporte para caracteres del español. Se añadió `Source Serif 4` a la carga tipográfica y se definieron las clases `.dato-value` (mono) y `.voz-autor` (serif literario).
+
+### 7.5. Diversidad y calidad de las fuentes (Fase 6)
+Se amplió y diversificó la base de fuentes: agencias internacionales (AP, Reuters, AFP, EFE), medios independientes y regionales, publicaciones latinoamericanas y caribeñas, medios cubanos oficiales e independientes (Granma, 14ymedio, Diario de Cuba), instituciones internacionales (ONU, CEPAL, Banco Mundial), centros de investigación y fuentes primarias/estadísticas oficiales (ONEI, Departamento de Estado/OFAC, balances filtrados de GAESA). Matriz completa con 7 columnas en `Fuentes.md` §5. No se asume fuente neutral; se declara el sesgo de cada una y se exige convergencia entre opuestos.
+
+### 7.6. Arquitectura narrativa pedagógica
+Estructura progresiva implementada: contexto histórico → actores e intereses → acontecimientos → narrativas enfrentadas → datos y evidencias → contradicciones → consecuencias → preguntas abiertas. Nueva sección `#voces-cuba` que superpone la voz de EE. UU. (Trump/Rubio/Hegseth), la de Cuba (Díaz-Canel/Soberón) y las independientes/internacionales (AP/AFP/EFE/ONU), cada una con su estado de verificación. Nueva sección `#voz-autor` (serif literario) con la opinión del autor claramente identificada. Nueva sección `#glosario` con 6 conceptos explicados para lectores desde los 12 años (embargo, monopsonio, soberanía, doctrina Monroe, GAESA, afirmación de parte vs. hecho confirmado).
+
+### 7.7. Limpieza visual (Fase 9)
+Eliminados: badges de "logro" (`🔓 LOGRO DESBLOQUEADO`), tarjetas de autoevaluación (`active-recall-card`), punto parpadeante (`.tesis-badge .dot`), barra de progreso fija, CSS muerto de gamificación y claves de traducción de logros/recall. Se conservaron todos los elementos funcionales necesarios para identificar fuentes, fechas, autores, referencias, estados de verificación y advertencias metodológicas.
+
+### 7.8. Ingeniería y corrección del pipeline (Fase 8)
+Se amplió `scripts/audit_claims.py` para: validar la estructura de evidencias (8 campos de trazabilidad) en la bitácora, detectar identificadores de hito duplicados y cruzar referencias fuente↔contenido. El pipeline se ejecutó tras cada cambio y pasa todos los checks (JSONs válidos, 8 hitos, 13 indicadores, 7 evidencias del nuevo hito, sin duplicidades, integración HTML verificada). No se ocultaron errores mediante excepciones ni omisiones de pruebas.
+
+---
+
+## 8. Declaración de Independencia y Licencia
 
 Este repositorio produce investigación periodística, económica e intelectual. No representa a ningún partido, gobierno o grupo de interés. Todas las fuentes se identifican de forma abierta para que auditores externos puedan replicar, refutar o matizar las conclusiones.
 

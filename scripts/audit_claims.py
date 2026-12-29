@@ -136,6 +136,136 @@ def check_html_integrity():
 
     return all_passed
 
+def check_i18n_html_rendering():
+    """
+    Valida que los elementos con data-i18n no contengan etiquetas HTML
+    sin renderizar (porque textContent escapa HTML).
+    También cruza claves de traducción con etiquetas HTML contra el
+    atributo usado en el elemento HTML (data-i18n vs data-i18n-html).
+    """
+    if not os.path.exists(INDEX_HTML):
+        log(f"index.html no encontrado para revisión de i18n", "ERROR")
+        return False
+
+    try:
+        from html.parser import HTMLParser
+    except ImportError:
+        log("html.parser no disponible, saltando revisión de i18n", "WARNING")
+        return True
+
+    errors = 0
+
+    with open(INDEX_HTML, "r", encoding="utf-8") as f:
+        html_content = f.read()
+
+    # Cargar traducciones para cruzar claves con etiquetas HTML
+    translations_html_keys = set()
+    for trans_file in ["data/indicadores.json", "data/bitacora.json"]:
+        pass  # no aplicable
+
+    # Leer las traducciones embebidas en index.html (bloque const translations = { ... })
+    # Buscamos claves que contengan etiquetas HTML
+    html_tag_pattern = re.compile(r'<[^>]+>')
+    translation_key_pattern = re.compile(r'^\s{4}([a-zA-Z_][a-zA-Z0-9_]*):\s*"((?:[^"\\]|\\.)*)"', re.MULTILINE)
+
+    # Extraer el bloque de traducciones JS
+    js_start = html_content.find('const translations = {')
+    js_end = html_content.find('};', js_start)
+    translations_text = ""
+    if js_start != -1 and js_end != -1:
+        translations_text = html_content[js_start:js_end]
+
+    # Encontrar claves de traducción que contienen etiquetas HTML
+    translation_keys_with_html = set()
+    for match in re.finditer(r'"([a-zA-Z_][a-zA-Z0-9_]*)"\s*:\s*"', translations_text):
+        key = match.group(1)
+        # Buscar el valor asociado (simplificado: buscar la clave seguida de valor con <br> u otra etiqueta)
+        pass
+
+    # Método más directo: buscar en el texto de traducciones valores con etiquetas HTML
+    # y verificar si la clave correspondiente en el HTML usa data-i18n o data-i18n-html
+    key_value_pattern = re.compile(r'"([a-zA-Z_][a-zA-Z0-9_]*)"\s*:\s*"((?:[^"\\]|\\.)*)"')
+    for match in key_value_pattern.finditer(translations_text):
+        key = match.group(1)
+        value = match.group(2)
+        # Decodificar secuencias de escape simples
+        value_decoded = value.replace('\\"', '"').replace('\\n', '\n').replace('\\t', '\t')
+        if html_tag_pattern.search(value_decoded):
+            translation_keys_with_html.add(key)
+
+    if translation_keys_with_html:
+        log(f"Claves de traducción con etiquetas HTML detectadas: {sorted(translation_keys_with_html)}", "INFO")
+
+        # Verificar cada clave en el HTML: si usa data-i18n (textContent) en lugar de data-i18n-html (innerHTML)
+        for key in sorted(translation_keys_with_html):
+            # Buscar el elemento en el HTML que usa esta clave
+            attr_i18n = f'data-i18n="{key}"'
+            attr_i18n_html = f'data-i18n-html="{key}"'
+            has_i18n = attr_i18n in html_content
+            has_i18n_html = attr_i18n_html in html_content
+
+            if has_i18n and not has_i18n_html:
+                log(f"Clave '{key}' contiene etiquetas HTML pero usa data-i18n (textContent). Debe usar data-i18n-html para renderizarlas.", "ERROR")
+                errors += 1
+            elif has_i18n_html:
+                log(f"Clave '{key}' usa data-i18n-html correctamente para etiquetas HTML.", "SUCCESS")
+
+    # También escanear el DOM renderizado: elementos con data-i18n cuyo texto visible contenga
+    # etiquetas HTML reales (ej. <br>, <em>, </div>) que no se renderizan con textContent.
+    real_html_tag_pattern = re.compile(r'</?[a-zA-Z][^>]*>')
+
+    class I18nScanner(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.stack = []  # pila de (tag, attrs_dict)
+            self.errors = []
+            self.void = {'area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'}
+            # Cada entrada en la pila de texto activa: (key, lista_de_textos)
+            self.active_i18n = None  # key del elemento data-i18n actual (sin data-i18n-html)
+
+        def handle_starttag(self, tag, attrs):
+            attrs_dict = dict(attrs)
+            self.stack.append((tag, attrs_dict))
+            if 'data-i18n-html' in attrs_dict:
+                # Este elemento renderiza HTML, no aplica validación de textContent
+                self.active_i18n = None
+            elif 'data-i18n' in attrs_dict:
+                self.active_i18n = attrs_dict['data-i18n']
+                self._i18n_text_parts = []
+            else:
+                # Si estamos dentro de un elemento data-i18n, heredar la clave
+                pass
+
+        def handle_endtag(self, tag):
+            if self.stack and self.stack[-1][0] == tag:
+                _, attrs_dict = self.stack.pop()
+                # Si el elemento que se cierra es el que abrió el data-i18n activo, verificar
+                if self.active_i18n is not None and 'data-i18n' in attrs_dict and attrs_dict['data-i18n'] == self.active_i18n:
+                    full_text = ''.join(getattr(self, '_i18n_text_parts', [])).strip()
+                    if real_html_tag_pattern.search(full_text):
+                        self.errors.append(
+                            f"Elemento con data-i18n='{self.active_i18n}' contiene etiquetas HTML sin renderizar: '{full_text[:90]}...'"
+                        )
+                    self.active_i18n = None
+                    self._i18n_text_parts = []
+
+        def handle_data(self, data):
+            if self.active_i18n is not None:
+                if not hasattr(self, '_i18n_text_parts'):
+                    self._i18n_text_parts = []
+                self._i18n_text_parts.append(data)
+
+    scanner = I18nScanner()
+    scanner.feed(html_content)
+    for err in scanner.errors:
+        log(err, "ERROR")
+        errors += 1
+
+    if errors == 0 and translation_keys_with_html:
+        log("Todas las claves con etiquetas HTML usan data-i18n-html correctamente", "SUCCESS")
+
+    return errors == 0
+
 def main():
     print("=" * 60)
     print("🔍 AUDITORÍA DE DATOS, FUENTES E HIPÓTESIS — CUBA NARRATIVES")
@@ -143,6 +273,7 @@ def main():
 
     json_ok = check_json_files()
     html_ok = check_html_integrity()
+    i18n_ok = check_i18n_html_rendering()
 
     print("-" * 60)
     if json_ok:
@@ -155,6 +286,12 @@ def main():
         log("Advertencias pendientes de sincronización en index.html.", "WARNING")
     else:
         log("Integración y trazabilidad en index.html verificada con éxito.", "SUCCESS")
+
+    if not i18n_ok:
+        log("Errores de renderizado de i18n detectados (etiquetas HTML sin renderizar).", "ERROR")
+        sys.exit(1)
+    else:
+        log("Renderizado de i18n verificado: sin etiquetas HTML sin renderizar.", "SUCCESS")
 
     print("=" * 60)
 

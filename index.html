@@ -226,33 +226,24 @@ nav.scrolled {
   pointer-events: none;
 }
 
-.hero-tag {
-  font-family: var(--font-mono);
-  font-size: clamp(14px, 0.9vw, 15px);
-  letter-spacing: 3px;
-  color: var(--color-critico);
-  text-transform: uppercase;
-  margin-bottom: 20px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.hero-tag::before {
-  content: '';
-  display: block;
-  width: 30px;
-  height: 1px;
-  background: var(--color-critico);
-}
-
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(38px, 8vw, 80px);
+  font-size: clamp(30px, 7vw, 56px);
   font-weight: 900;
-  line-height: 1.1;
-  letter-spacing: -1px;
-  margin-bottom: 24px;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  margin-bottom: 20px;
+  max-width: 100%;
+}
+
+.hero-title .hero-title-sub {
+  display: block;
+  font-size: clamp(16px, 4vw, 24px);
+  font-weight: 500;
+  letter-spacing: 0;
+  margin-top: 8px;
+  color: var(--text-primary);
+  opacity: 0.9;
 }
 
 .hero-title .line-red { color: var(--color-critico); display: block; }
@@ -1699,9 +1690,8 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) {
 <!-- ═══════════════════════════════════ HERO ═════ -->
 <section id="hero">
   <div class="hero-grid-bg"></div>
-  <div class="hero-tag" data-i18n="hero_tag">Publicación documental · pedagógica · periodística</div>
 
-  <h1 class="hero-title" data-i18n="hero_title">Cuba Narrativas</h1>
+  <h1 class="hero-title" data-i18n="hero_title">Cuba Narrativas<span class="hero-title-sub">La crisis de Cuba, sin una lectura impuesta</span></h1>
 
   <p class="hero-subtitle" data-i18n="hero_subtitle">
     Evidencia, voces en contraste y datos para comprender la crisis de Cuba sin una lectura impuesta.
@@ -2661,7 +2651,7 @@ const translations = {
     nav_conclusion: "Síntesis",
     nav_fuentes: "Fuentes",
     hero_tag: "Publicación documental · pedagógica · periodística",
-    hero_title: "Cuba Narrativas",
+    hero_title: "Cuba Narrativas<br>La crisis de Cuba, sin una lectura impuesta",
     hero_subtitle: "Evidencia, voces en contraste y datos para comprender la crisis de Cuba sin una lectura impuesta.",
     hero_badge: "Triangulación de Fuentes · Auditoría Contable 2026 · Trazabilidad Periodística",
     hero_scroll: "Desplázate para explorar",
@@ -3020,7 +3010,7 @@ const translations = {
     nav_conclusion: "Synthesis",
     nav_fuentes: "Sources",
     hero_tag: "Documentary · Pedagogical · Journalistic Publication",
-    hero_title: "Cuba Narrativas",
+    hero_title: "Cuba Narrativas<br>The crisis in Cuba, without an imposed reading",
     hero_subtitle: "Evidence, contrasting voices and data to understand the crisis in Cuba without an imposed reading.",
     hero_badge: "Source Triangulation · Accounting Audit 2026 · Journalistic Traceability",
     hero_scroll: "Scroll to explore",

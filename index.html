@@ -226,25 +226,45 @@ nav.scrolled {
   pointer-events: none;
 }
 
-.hero-title {
-  font-family: var(--font-display);
-  font-size: clamp(30px, 7vw, 56px);
-  font-weight: 900;
-  line-height: 1.15;
-  letter-spacing: -0.5px;
-  margin-bottom: 20px;
-  max-width: 100%;
+.hero-kicker {
+  font-family: var(--font-mono);
+  font-size: clamp(12px, 0.8vw, 13px);
+  letter-spacing: 2.5px;
+  color: var(--accent);
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 12px;
+  display: block;
 }
 
-.hero-title .line-red { color: var(--color-critico); display: block; }
-.hero-title .line-yellow { color: var(--accent); display: block; font-style: italic; }
-.hero-title .line-white { display: block; color: var(--text-primary); }
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 9vw, 72px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  margin-bottom: 10px;
+  max-width: 100%;
+  color: var(--text-primary);
+}
+
+.hero-eyebrow {
+  font-family: var(--font-literary);
+  font-size: clamp(17px, 3.5vw, 22px);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-primary);
+  opacity: 0.9;
+  margin-bottom: 24px;
+  max-width: 60ch;
+}
 
 .hero-subtitle {
-  font-size: clamp(16px, 1.8vw, 22px);
+  font-size: clamp(15px, 1.6vw, 20px);
   color: var(--text-muted);
   line-height: 1.6;
   margin-bottom: 40px;
+  max-width: 72ch;
 }
 
 
@@ -1681,9 +1701,13 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible) {
 <section id="hero">
   <div class="hero-grid-bg"></div>
 
-  <h1 class="hero-title" data-i18n-html="hero_title">Cuba Narrativas<br>La crisis de Cuba, sin una lectura impuesta</h1>
+  <div class="hero-kicker reveal" data-i18n="hero_kicker">Publicación documental · pedagógica · periodística</div>
 
-  <p class="hero-subtitle" data-i18n="hero_subtitle">
+  <h1 class="hero-title reveal" data-i18n="hero_title">Cuba Narrativas</h1>
+
+  <p class="hero-eyebrow reveal" data-i18n="hero_eyebrow">La crisis de Cuba, sin una lectura impuesta.</p>
+
+  <p class="hero-subtitle reveal" data-i18n="hero_subtitle">
     Evidencia, voces en contraste y datos para comprender la crisis de Cuba sin una lectura impuesta.
   </p>
 
@@ -2641,7 +2665,9 @@ const translations = {
     nav_conclusion: "Síntesis",
     nav_fuentes: "Fuentes",
     hero_tag: "Publicación documental · pedagógica · periodística",
-    hero_title: "Cuba Narrativas<br>La crisis de Cuba, sin una lectura impuesta",
+    hero_kicker: "Publicación documental · pedagógica · periodística",
+    hero_title: "Cuba Narrativas",
+    hero_eyebrow: "La crisis de Cuba, sin una lectura impuesta.",
     hero_subtitle: "Evidencia, voces en contraste y datos para comprender la crisis de Cuba sin una lectura impuesta.",
     hero_badge: "Triangulación de Fuentes · Auditoría Contable 2026 · Trazabilidad Periodística",
     hero_scroll: "Desplázate para explorar",
@@ -3000,7 +3026,9 @@ const translations = {
     nav_conclusion: "Synthesis",
     nav_fuentes: "Sources",
     hero_tag: "Documentary · Pedagogical · Journalistic Publication",
-    hero_title: "Cuba Narrativas<br>The crisis in Cuba, without an imposed reading",
+    hero_kicker: "Documentary · Pedagogical · Journalistic Publication",
+    hero_title: "Cuba Narrativas",
+    hero_eyebrow: "The crisis in Cuba, without an imposed reading.",
     hero_subtitle: "Evidence, contrasting voices and data to understand the crisis in Cuba without an imposed reading.",
     hero_badge: "Source Triangulation · Accounting Audit 2026 · Journalistic Traceability",
     hero_scroll: "Scroll to explore",
